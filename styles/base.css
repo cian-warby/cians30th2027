@@ -1,0 +1,99 @@
+/* base.css — the section grammar every piece inherits.
+   Piece-specific styling lives in styles/<piece>.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* overflow-x on body alone is not enough: a full-bleed child still widens the layout
+   viewport on a real phone (measured 434px against a 390px screen). Both need it. */
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.55;
+  letter-spacing: var(--track-body);
+  overflow-x: hidden;
+}
+
+img, svg, video { max-width: 100%; display: block; }
+
+/* Nothing is rounded. Ever. (design-system.md §4) */
+button, input, img, video, .card, .panel { border-radius: var(--radius); }
+
+/* --- Section grammar (design-system.md §6) -------------------------------
+   Every section: eyebrow, then headline, then content. No exceptions. */
+
+.section {
+  padding: var(--s-24) var(--s-4);
+}
+
+.section__inner {
+  max-width: var(--column);
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-family: var(--font-eyebrow);
+  font-size: var(--t-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 var(--s-3);
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: var(--t-display-m);
+  font-weight: 400;
+  letter-spacing: var(--track-display);
+  line-height: 0.98;
+  margin: 0;
+}
+
+.headline--l  { font-size: var(--t-display-l); }
+.headline--xl { font-size: var(--t-display-xl); }
+
+/* §3 reserves --ink-soft for secondary text and table notes. The reading layer,
+   lede included, is --ink. */
+.lede {
+  font-size: var(--t-body-l);
+  /* letter-spacing inherits as a resolved px value, so an em set on body lands
+     here at the body size, not this one. Re-declare so -0.01em means -0.01em. */
+  letter-spacing: var(--track-body);
+  max-width: var(--measure);
+  color: var(--ink);
+  margin: var(--s-4) 0 0;
+}
+
+p { max-width: var(--measure); }
+
+/* --- Motion (design-system.md §5) ---------------------------------------
+   One curve, two durations. Reveals resolve in one direction and settle. */
+
+/* Gated on .js so the page renders fully when scripting is unavailable:
+   without it a blocked or failed script leaves the whole document blank. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+a, button { transition: color var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .section { padding: var(--s-12) var(--s-3); }
+}

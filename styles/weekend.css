@@ -1,0 +1,111 @@
+.wk__title {
+  margin: var(--s-2) 0 0;
+  max-width: none;
+  line-height: 0.94;
+}
+
+.wk__title em { font-style: italic; }
+
+
+
+.wk__foot {
+  margin: var(--s-4) 0 0;
+  color: var(--ink-soft);
+  max-width: none;
+  text-wrap: balance;
+}
+
+/* --- The itinerary ----------------------------------------------------------
+   Built on the owner's reference: a banded day header with the date opposite,
+   then rows of part-of-day, time and what happens.
+
+   The reference fills each band with a tint. That is not done here — §3 says
+   the accent never fills a flat panel, and a filled band is exactly the defect
+   that rule exists to prevent. The band is outlined instead, using the radius
+   already sanctioned for .basics__card, so it reads as a band without a fill.
+
+   This replaced the drawn six-day profile. The ridges encoded each day's real
+   hours as extent and the gaps between them as depth, with a skier riding the
+   line; a table states the same hours in words, so the drawing had nothing left
+   to say that the rows do not. Its CSS is deleted rather than left dead. */
+.itin {
+  list-style: none;
+  margin: var(--s-12) 0 0;
+  padding: 0;
+}
+
+.itin__day + .itin__day { margin-top: var(--s-8); }
+
+.itin__band {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+}
+
+.itin__no   { color: var(--accent); }
+.itin__date { color: var(--ink-soft); }
+
+.itin__title {
+  margin: var(--s-3) 0 0;
+  font-size: var(--t-display-s);
+  letter-spacing: var(--track-display);
+  line-height: 1.05;
+}
+
+.itin__rows { margin-top: var(--s-2); }
+
+.itin__row {
+  display: grid;
+  grid-template-columns: 9rem 9rem minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: baseline;
+  padding: var(--s-1) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.itin__part {
+  font-family: var(--font-eyebrow);
+  font-size: var(--t-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.itin__time {
+  font-family: var(--font-eyebrow);
+  font-size: var(--t-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--track-eyebrow);
+  color: var(--accent);
+}
+
+.itin__what { font-size: var(--t-body); }
+
+@media (max-width: 900px) {
+  .itin { margin-top: var(--s-8); }
+
+  /* Three columns cannot hold at 342px. Rather than squeeze them, the
+     part-of-day becomes a heading over its rows and the time takes the left
+     edge, so every time starts at the same place and nothing floats in the
+     middle of an empty track. Empty labels are removed rather than left to
+     occupy a line - only the first row of each group carries one. */
+  .itin__row {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0 var(--s-2);
+  }
+
+  .itin__part { grid-column: 1 / -1; margin-bottom: 0.35rem; }
+  .itin__part:empty { display: none; }
+  .itin__time { grid-column: 1; }
+  .itin__what { grid-column: 2; }
+
+  /* Two entries have no clock time - "Meet at the airport", "Easy night in".
+     Without this they indent to the time column and sit beside nothing. */
+  .itin__time:empty { display: none; }
+  .itin__time:empty ~ .itin__what { grid-column: 1 / -1; }
+}

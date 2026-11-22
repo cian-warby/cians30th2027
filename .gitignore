@@ -1,0 +1,4 @@
+shots/
+.claude/
+*.tmp
+_preview.html

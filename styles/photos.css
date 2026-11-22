@@ -1,0 +1,37 @@
+/* photos.css — the afterwards section.
+
+   Same head shape as the lineup and the kit list: title left, drawing beside it.
+   No link component here yet; the album does not exist, and an anchor pointing
+   nowhere would be the one broken thing on a page where everything else works. */
+
+.photos__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--s-6);
+}
+
+.photos__title { margin-top: var(--s-2); }
+.photos__title em { font-style: italic; }
+
+.photos__art {
+  width: 20rem;
+  max-width: 100%;
+  color: var(--accent);
+}
+
+.photos__art svg { width: 100%; height: auto; display: block; }
+
+.photos__lede { margin-top: var(--s-8); }
+
+.photos__foot {
+  margin-top: var(--s-8);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .photos__head { grid-template-columns: 1fr; gap: var(--s-4); }
+  .photos__art { width: 100%; max-width: 84%; }
+  .photos__lede { margin-top: var(--s-6); }
+  .photos__foot { margin-top: var(--s-6); }
+}

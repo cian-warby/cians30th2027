@@ -1,0 +1,60 @@
+/* tokens.css — the objective half of design-system.md.
+   The system critic checks rendered output against these values. */
+
+:root {
+  /* Type — seven sizes, no more (design-system.md §2) */
+  --t-display-xl: 8rem;      /* 128px */
+  --t-display-l:  4.5rem;    /* 72px  */
+  --t-display-m:  3.75rem;   /* 60px  */
+  --t-display-s:  1.8rem;    /* 28.8px */
+  --t-body-l:     1.2rem;    /* 19.2px */
+  --t-body:       0.95rem;   /* 15.2px */
+  --t-eyebrow:    0.8rem;    /* 12.8px */
+
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-body:    'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-eyebrow: 'Archivo', Arial, Helvetica, sans-serif;
+
+  /* Tracking — display type is tightly tracked, eyebrows are opened up */
+  --track-display: -0.04em;
+  --track-body:    -0.01em;
+  --track-eyebrow:  0.14em;
+
+  /* Colour — warm ground, one accent (design-system.md §3) */
+  --ground:   #F4EBE0;
+  --ink:      #2A2724;
+  --ink-soft: #6B635C;
+  --paper:    #FFFFFF;
+  --accent:   #D8352A;   /* vin chaud red — the only accent hue on the page */
+  --rule:     rgba(42, 39, 36, 0.12);
+
+  /* Edges — zero, everywhere (design-system.md §4) */
+  --radius: 0;
+  /* One documented exception, scoped to .basics__card only. See design-system.md §5. */
+  --radius-card: 12px;
+  /* Second scoped exception: the lineup arches. See design-system.md §5. */
+  --radius-arch: 999px 999px 8px 8px;
+
+  /* Motion — one curve, two durations (design-system.md §5) */
+  --ease: cubic-bezier(0.625, 0.05, 0, 1);
+  --dur: 700ms;
+  --dur-micro: 200ms;
+
+  /* Space — 8px base, fixed steps (design-system.md §8) */
+  --s-1: 0.5rem;   --s-2: 1rem;    --s-3: 1.5rem;   --s-4: 2rem;
+  --s-6: 3rem;     --s-8: 4rem;    --s-12: 6rem;    --s-16: 8rem;
+  --s-24: 12rem;
+
+  --measure: 62ch;
+  --column: 68rem;
+}
+
+/* Display type clamps down on small screens without gaining new steps. */
+@media (max-width: 900px) {
+  :root {
+    --t-display-xl: 3.5rem;
+    --t-display-l:  2.75rem;
+    --t-display-m:  2.25rem;
+    --t-display-s:  1.4rem;
+  }
+}

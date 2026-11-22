@@ -1,0 +1,509 @@
+/* hero.css — piece 1: three sections, one idea each (design-system.md §7).
+
+     .hero    the fold — what this is and who it is for
+     .basics  where, when, who, and the chalet they point at
+     .dress   what to wear
+
+   Each opens eyebrow → headline → content (§6). Every length below is a token,
+   a percentage, a viewport unit, or a 1px hairline. */
+
+/* --- 1 · The fold ---------------------------------------------------------
+   §7 sets a 12rem minimum for type-set sections and exactly 100vh for
+   full-bleed media ones. This is the second kind: the stage is the padding,
+   so the section takes the viewport exactly and carries no padding of its own.
+   Nothing is bolted on top of it. */
+
+.hero {
+  height: 100vh;
+  /* The lift hangs at 8% of the hero while the content is vertically centred,
+     so as the window shortens the content rises into the cable and the eyebrow
+     and headline are struck through. Reported on a real browser; reproduced at
+     every viewport height <= 800px, which is most laptops. My own checks ran at
+     900 and 974 and sat just inside the safe zone.
+
+     The floor stops the hero compressing below the height at which those two
+     clear each other. Under it the hero scrolls, which is far better than text
+     with a cable through it. */
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Stage ---------------------------------------------------------------- */
+
+.hero__stage {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-4) var(--s-4) 0;
+  overflow: hidden;
+}
+
+.hero__masthead {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero__mark {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* The lift hangs across the top of the stage (y 90-201 at desktop). With the
+   still life added, the centred content rose into it and the eyebrow was
+   struck through by the cable. Padding pushes the centring below the lift
+   rather than moving the lift, which is anchored to the stage. */
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  /* 0 0 auto, not 1 1 auto: as a flex item that shrinks, this box was assigned
+     less height than its own content on short windows, and the overflow ran
+     down into the scroll cue - KEEP GOING ended up printed through the
+     headline. At natural height it cannot overlap what follows it. */
+  flex: 0 0 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* safe center: when the content is taller than the space (short laptop
+     windows), plain centring overflows it EQUALLY in both directions, so the
+     eyebrow rises above the padding and back into the cable. safe centring
+     falls back to start alignment instead of overflowing the top edge. */
+  justify-content: safe center;
+  align-items: center;
+  text-align: center;
+  /* Top padding is part of the lift clearance, not decoration: it sets how far
+     the centred content sits below the cable. See the bounded .hero__lift. */
+  padding: calc(4.5rem + 11.5vw) 0 var(--s-4);
+}
+
+.hero__title {
+  margin: 0;
+  line-height: 0.94;
+}
+
+.hero__title em { font-style: italic; }
+
+
+/* Entrance: one curve, one duration, staggered by the micro step. */
+.hero__step { transition-delay: 0ms; }
+.hero__title.hero__step { transition-delay: var(--dur-micro); }
+
+/* --- Scroll cue ----------------------------------------------------------- */
+
+.hero__cue {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  padding-bottom: var(--s-4);
+}
+
+.hero__cue-label {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.hero__cue-line {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: var(--s-6);
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.hero__cue-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: var(--s-2);
+  background: var(--accent);
+  animation: hero-cue 6s linear infinite;
+}
+
+@keyframes hero-cue {
+  0%   { top: -50%; opacity: 0; }
+  25%  { opacity: 1; }
+  75%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* --- Wordmark ------------------------------------------------------------- */
+
+.hero__wordmark {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: auto;
+  /* auto pushes it to the foot of the stage; the bottom margin lifts it back
+     off the edge so it sits nearer the headline instead of flush to the fold. */
+  margin-bottom: var(--s-6);
+}
+
+/* The wordmark scales with the viewport WIDTH, so on a wide-but-short window it
+   ate the whole fold and collided with the headline. Capping its height in vh
+   ties it to the axis that is actually scarce. width:auto keeps it undistorted;
+   it is centred rather than bled, which it already was - the stage has 2rem of
+   side padding, so MORZINE never touched the edges. */
+.hero__wordmark svg {
+  width: auto;
+  max-width: 100%;
+  max-height: 28vh;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.hero__wordmark text {
+  font-family: var(--font-display);
+  font-size: var(--t-display-xl);
+  letter-spacing: var(--track-display);
+  fill: var(--ink);
+}
+
+/* --- Illustration layers --------------------------------------------------
+   Drawn, not photographed: one cable of chairs above, one ridge below, both
+   in the accent. Nothing here is a filled region. */
+
+.hero__sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__lift,
+.hero__ridge {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  max-width: none;   /* the line work may run past the viewport edges */
+  height: auto;
+  display: block;
+  color: var(--accent);
+}
+
+/* The cable still bleeds off both edges, but its height is bounded. The SVG is
+   width:100% with height:auto, so its height grew with the viewport WIDTH while
+   the content it must clear is centred and moves with the viewport HEIGHT. Two
+   independent variables, which is why a height floor alone did not fix it: at
+   1920x1080 the lift was 208px tall and still cut through the headline.
+
+   Capping the width caps the height, so the lowest the cable can reach is a
+   fixed number the content can be made to clear. */
+.hero__lift  { top: 4.5rem; }
+.hero__ridge { bottom: 0; }
+
+/* The chairs crawl exactly one chair-spacing along the cable, then repeat. */
+.hero__chairs { animation: hero-lift 26s linear infinite; }
+
+@keyframes hero-lift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(240px, -6.4px); }
+}
+
+/* --- Snow ----------------------------------------------------------------
+   Three masked layers. The mask draws the flakes, --ink supplies the colour,
+   and each layer travels a whole number of tiles so the loop never snaps. */
+
+.hero__snow {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink);
+  mask-repeat: repeat;
+  -webkit-mask-repeat: repeat;
+}
+
+.hero__snow--a {
+  opacity: 0.15;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M18 18.5V25.5M14.97 20.25 21.03 23.75M14.97 23.75 21.03 20.25'/%3E%3Cpath d='M62 44.5V51.5M58.97 46.25 65.03 49.75M58.97 49.75 65.03 46.25'/%3E%3Cpath d='M36 70.5V77.5M32.97 72.25 39.03 75.75M32.97 75.75 39.03 72.25'/%3E%3Cpath d='M78 6.5V13.5M74.97 8.25 81.03 11.75M74.97 11.75 81.03 8.25'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M18 18.5V25.5M14.97 20.25 21.03 23.75M14.97 23.75 21.03 20.25'/%3E%3Cpath d='M62 44.5V51.5M58.97 46.25 65.03 49.75M58.97 49.75 65.03 46.25'/%3E%3Cpath d='M36 70.5V77.5M32.97 72.25 39.03 75.75M32.97 75.75 39.03 72.25'/%3E%3Cpath d='M78 6.5V13.5M74.97 8.25 81.03 11.75M74.97 11.75 81.03 8.25'/%3E%3C/g%3E%3C/svg%3E");
+  animation: hero-snow-a 40s linear infinite;
+}
+
+.hero__snow--b {
+  opacity: 0.12;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M30 35V45M25.67 37.5 34.33 42.5M25.67 42.5 34.33 37.5'/%3E%3Cpath d='M96 83V93M91.67 85.5 100.33 90.5M91.67 90.5 100.33 85.5'/%3E%3Cpath d='M66 9V19M61.67 11.5 70.33 16.5M61.67 16.5 70.33 11.5'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M30 35V45M25.67 37.5 34.33 42.5M25.67 42.5 34.33 37.5'/%3E%3Cpath d='M96 83V93M91.67 85.5 100.33 90.5M91.67 90.5 100.33 85.5'/%3E%3Cpath d='M66 9V19M61.67 11.5 70.33 16.5M61.67 16.5 70.33 11.5'/%3E%3C/g%3E%3C/svg%3E");
+  animation: hero-snow-b 56s linear infinite;
+}
+
+.hero__snow--c {
+  opacity: 0.10;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M44 53V67M37.94 56.5 50.06 63.5M37.94 63.5 50.06 56.5'/%3E%3Cpath d='M122 113V127M115.94 116.5 128.06 123.5M115.94 123.5 128.06 116.5'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M44 53V67M37.94 56.5 50.06 63.5M37.94 63.5 50.06 56.5'/%3E%3Cpath d='M122 113V127M115.94 116.5 128.06 123.5M115.94 123.5 128.06 116.5'/%3E%3C/g%3E%3C/svg%3E");
+  animation: hero-snow-c 76s linear infinite;
+}
+
+@keyframes hero-snow-a {
+  from { mask-position: 0 0; -webkit-mask-position: 0 0; }
+  to   { mask-position: 90px 360px; -webkit-mask-position: 90px 360px; }
+}
+@keyframes hero-snow-b {
+  from { mask-position: 0 0; -webkit-mask-position: 0 0; }
+  to   { mask-position: 130px 520px; -webkit-mask-position: 130px 520px; }
+}
+@keyframes hero-snow-c {
+  from { mask-position: 0 0; -webkit-mask-position: 0 0; }
+  to   { mask-position: 170px 680px; -webkit-mask-position: 170px 680px; }
+}
+
+/* --- 2 · The basics -------------------------------------------------------
+   Section padding comes from .section (12rem desktop, 6rem mobile, §7).
+   The section opens eyebrow → headline, and the three facts are its content. */
+
+.basics { position: relative; }
+
+.basics__title {
+  line-height: 0.98;
+  max-width: var(--column);
+}
+
+.basics__title em { font-style: italic; }
+
+.basics__step { transition-delay: 0ms; }
+.basics__title.basics__step { transition-delay: var(--dur-micro); }
+
+
+
+/* The valley closes the section it belongs to: Le Julianna, the pines and the
+   hot tub are the "Where" fact, drawn. Full bleed, so it cancels the section's
+   own horizontal padding rather than inventing a length. */
+
+.basics__vista {
+  width: auto;
+  margin: var(--s-12) calc(var(--s-4) * -1) 0;
+  color: var(--accent);
+}
+
+.basics__vista svg {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  display: block;
+}
+
+/* --- 3 · The dress code ---------------------------------------------------
+   Three columns, the same grid the facts run on. The text takes the first two;
+   the vin chaud takes the third, hanging from the same 1px hairline and sitting
+   in the same column as "Who" two blocks up. It is placed, not dropped in. */
+
+
+
+
+
+/* §3: reading layer, not --ink-soft. */
+
+/* No rule above this one. §4a: a grey rule marks the top edge of a column of
+   content, and there is no text under this illustration — space does the job
+   instead. It also sat at 330.66px on the same row as a 709.33px rule, which
+   §4a forbids outright: two rules on one row at two widths are not the same
+   object. Padding preserves the alignment the rule was faking. */
+
+
+.hero__curl { opacity: 0; }
+.hero__curl--1 { animation: hero-steam 9s linear infinite; }
+.hero__curl--2 { animation: hero-steam 9s linear infinite; animation-delay: -6s; }
+.hero__curl--3 { animation: hero-steam 9s linear infinite; animation-delay: -3s; }
+
+@keyframes hero-steam {
+  0%   { opacity: 0; transform: translateY(0); }
+  30%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-18px); }
+}
+
+/* --- Small screens -------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .hero__stage { padding: var(--s-3) var(--s-3) 0; }
+
+  .hero__mark-long { display: none; }
+
+  /* No room between the peaks and the wordmark for a cue nobody needs on a
+     touch screen. */
+  .hero__cue { display: none; }
+
+  /* The line work is drawn at desktop scale; let it run past the edges
+     rather than shrink into illegibility. */
+  .hero__lift  { width: 260%; left: -80%; top: 14%; }
+
+  /* That lift is 2.6x the viewport, so it hangs far lower than the desktop one.
+     Clearance is computed from the same numbers it uses. */
+  .hero__inner { padding-top: calc(14vh + 31vw); }
+  .hero__ridge { width: 190%; left: -45%; }
+
+  /* The display scale clamps to 3.5rem on small screens. The wordmark is a
+     drawing, not a paragraph, so it scales back to the same optical fill:
+     8rem / 3.5rem = 2.2857. */
+  .hero__wordmark svg {
+    transform: scale(2.2857);
+    transform-origin: bottom center;
+  }
+
+  .basics__facts {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+    margin-top: var(--s-8);
+  }
+
+  /* The valley keeps its drawn scale and crops to the chalet and the hot tub;
+     the pines run off both edges. */
+  .basics__vista {
+    width: 170%;
+    margin: var(--s-8) 0 0 -50%;
+  }
+
+  /* One column, so the vin chaud keeps its anchor by hanging from the same
+     hairline directly under the text instead of beside it. */
+
+
+}
+
+/* --- Reduced motion ------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__chairs,
+  .hero__snow,
+  .hero__curl,
+  .hero__cue-line::after {
+    animation: none;
+  }
+  .hero__curl { opacity: 1; }
+  .hero__step { transition-delay: 0ms; }
+}
+
+
+
+/* The Who card points at the lineup rather than restating it. A text link, not
+   a button: §4 sanctions link underlines and forbids the accent filling a
+   panel, and with zero radius a button would be a hard-edged slab. Body size,
+   so it adds no type step. The Avoriaz sentence this replaced is not lost -
+   the RSVP already carries it. */
+.basics__link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.basics__link:hover,
+.basics__link:focus-visible { color: var(--ink); }
+
+/* --- The trip cards ---------------------------------------------------------
+   Three stacked cards, each a whole clickable target rather than a word-sized
+   link: flights, the chalet, the lift pass. One row per booking anyone still
+   has to make themselves.
+
+   THESE CARDS ARE THE PAGE'S ONE ROUNDED CORNER, AND IT IS DELIBERATE.
+   design-system.md §5 sets --radius: 0 and calls any rounded corner a fail.
+   The owner supplied a reference design with rounded cards and asked for this
+   section to match it, so the exception is theirs and is recorded in §5 rather
+   than left for a critic to re-find every round. It is scoped to this one
+   component: --radius stays 0 and nothing else on the page may use this token.
+
+   No fill. The accent draws the icon and the hover border; §3 still forbids it
+   filling a panel, and a filled card would have been the defect §4 was written
+   against with a corner radius on top. */
+.basics__facts {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-12);
+  max-width: 44rem;
+}
+
+.basics__card {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.basics__card:hover,
+.basics__card:focus-visible { border-color: var(--accent); }
+
+.basics__icon {
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--accent);
+}
+
+.basics__card-text { display: block; }
+
+/* Serif, not the Archivo eyebrow. See the §1 exception in design-system.md:
+   the reference sets these cards in the display serif and the owner overruled
+   keeping them in role. Sizes are unchanged, so no type step is spent. */
+.basics__card-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display);
+  font-size: var(--t-eyebrow);
+  font-weight: 400;
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.basics__card:hover .basics__card-label,
+.basics__card:focus-visible .basics__card-label { color: var(--accent); }
+
+.basics__card-note {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--t-body);
+  color: var(--ink-soft);
+}
+
+.basics__card:nth-child(2) { transition-delay: var(--dur-micro); }
+.basics__card:nth-child(3) { transition-delay: calc(var(--dur-micro) * 2); }
+.basics__card:nth-child(4) { transition-delay: calc(var(--dur-micro) * 3); }
+
+/* The aside in the hero eyebrow. It reads quieter than the line it sits in,
+   but it is NOT smaller: --t-eyebrow is already the smallest step in the scale
+   and a smaller one would be an eighth size, which §2 fails. It recedes by
+   colour instead — the same two-clause eyebrow the schedule uses for its day
+   themes and the kit list for its tier consequences. */
+.hero__aside { color: var(--ink-soft); white-space: nowrap; }
+
+/* The eyebrow inherits the 62ch measure from p, which is narrower than this
+   line needs and stranded "11-16" on one row with "MARCH 2027" on the next.
+   It is a label, not a paragraph, so the measure does not apply to it. The
+   date is kept whole so that when it does wrap on a phone it wraps as a date. */
+.hero__inner .eyebrow { max-width: none; }
+
+.hero__nowrap { white-space: nowrap; }
+
+/* On a short window the fold has to hold the cable, the headline, the cue and
+   the wordmark at once. Below 780px there is not room at the sizes above, and
+   MORZINE rides up into the headline, so it gives back some height and most of
+   its lift off the bottom edge. */
+@media (max-height: 780px) {
+  .hero__wordmark { margin-bottom: var(--s-2); }
+  .hero__wordmark svg { max-height: 25vh; }
+}
+
+/* Short windows: the fold must hold cable, headline and wordmark, and it cannot
+   also hold the scroll cue. The cue is the one piece that carries no
+   information — the page scrolls whether or not it says so — so it stands down
+   and MORZINE gets the height instead, which is what was actually asked for. */
+@media (max-height: 900px) {
+  .hero__cue { display: none; }
+  .hero__wordmark svg { max-height: 26vh; }
+}

@@ -1,0 +1,142 @@
+.gang__head {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--s-3);
+}
+
+.gang__title {
+  margin: var(--s-2) 0 0;
+  max-width: none;
+  line-height: 0.94;
+}
+
+.gang__title em { font-style: italic; }
+
+.gang__lede { margin-top: var(--s-8); }
+
+.gang__lede.reveal { transition-delay: var(--dur-micro); }
+
+.gang__foot {
+  margin: var(--s-4) 0 0;
+  color: var(--ink-soft);
+  max-width: none;
+  text-wrap: balance;
+}
+
+/* --- The lineup grid --------------------------------------------------------
+   Ten arched slots, five across, on the owner's reference. Photos do not exist
+   yet and nine of the ten names are deliberately withheld (content.md), so the
+   slot holds a placeholder figure and the word "Name" rather than pretending.
+
+   THE ARCH IS THE SECOND RADIUS EXCEPTION. See design-system.md §5, which now
+   names two components rather than one. Nothing else on the page may round.
+
+   The reference tints each arch a different pastel — five hues. That is not
+   done here: §3 allows one accent and a second hue anywhere is a fail. The
+   arches are outlined in the hairline and the figure is drawn in the accent,
+   so the grid reads as the reference's shape without spending its palette. */
+.gang__grid {
+  list-style: none;
+  margin: var(--s-12) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--s-6) var(--s-4);
+}
+
+.gang__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gang__photo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-arch);
+}
+
+.gang__avatar {
+  width: 38%;
+  height: auto;
+  color: var(--ink-soft);
+}
+
+.gang__name {
+  margin-top: var(--s-2);
+  font-family: var(--font-eyebrow);
+  font-size: var(--t-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.gang__role {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--t-body);
+  color: var(--accent);
+}
+
+.gang__quote {
+  margin: var(--s-1) 0 0;
+  max-width: none;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--t-body);
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+@media (max-width: 900px) {
+  .gang__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-6) var(--s-3);
+    margin-top: var(--s-8);
+  }
+}
+
+/* The chairlift sits beside the title rather than closing the section, and
+   smaller than it was — it is now a companion to the headline, not a full-width
+   illustration. Held well under the content column, so no near-horizontal line
+   inside it can reach column width (§3). */
+.gang__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--s-6);
+}
+
+.gang__art {
+  width: 22rem;
+  max-width: 100%;
+  color: var(--accent);
+}
+
+.gang__art svg { width: 100%; height: auto; display: block; }
+
+@media (max-width: 900px) {
+  .gang__head { grid-template-columns: 1fr; gap: var(--s-4); }
+  .gang__art { width: 100%; max-width: 84%; }
+}
+
+/* A real photo sits over the placeholder figure rather than replacing it, so a
+   missing or mistyped file falls back to the figure instead of a broken-image
+   icon. object-fit: cover crops to the arch; object-position favours the top,
+   which is where a face usually is in a portrait. */
+.gang__photo { position: relative; overflow: hidden; }
+
+.gang__pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: inherit;
+}

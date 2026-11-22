@@ -1,0 +1,121 @@
+.kit { position: relative; }
+
+.kit__title {
+  margin: var(--s-2) 0 0;
+  max-width: none;
+  line-height: 0.94;
+}
+
+.kit__title em { font-style: italic; }
+
+.kit__foot {
+  margin: var(--s-4) 0 0;
+  color: var(--ink-soft);
+  max-width: none;
+  text-wrap: balance;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 900px) {
+  .dress__art,
+  .gang__art { margin-top: var(--s-8); max-width: 88%; }
+}
+
+/* --- The kit table ----------------------------------------------------------
+   The owner's reference: icon, item and note in one cell, tag on the right,
+   hairline between rows. The tag is stated per row rather than as a group
+   heading, which is what the reference does and what replaced the earlier
+   who-can-fix-it grouping.
+
+   Rules here are §4a hairlines: horizontal, 1px, and the width of the column
+   they sit inside. The table's own top and bottom rules close the block. */
+.kit__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--s-6);
+}
+
+.kit__art { width: 18rem; max-width: 100%; color: var(--accent); }
+.kit__art svg { width: 100%; height: auto; display: block; }
+
+.kit__table {
+  list-style: none;
+  margin: var(--s-12) 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.kit__row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 10rem;
+  gap: var(--s-3);
+  align-items: start;
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.kit__row--head { padding: 0 0 var(--s-1); }
+
+.kit__col {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--t-body);
+  color: var(--ink-soft);
+}
+
+.kit__col--right { text-align: right; }
+
+.kit__icon { width: 1.5rem; height: 1.5rem; color: var(--accent); }
+
+.kit__cell { display: block; }
+
+.kit__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--t-display-s);
+  letter-spacing: var(--track-display);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.kit__note {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--t-body);
+  color: var(--ink);
+  max-width: 62ch;
+}
+
+.kit__tier {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--t-body);
+  color: var(--accent);
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .kit__head { grid-template-columns: 1fr; gap: var(--s-4); }
+  .kit__art { width: 100%; max-width: 76%; }
+  .kit__table { margin-top: var(--s-8); }
+
+  /* Three columns will not hold at 342px: the tag moves under the note. */
+  .kit__row { grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s-2); }
+  .kit__tier { grid-column: 2; text-align: left; margin-top: 0.25rem; }
+  .kit__row--head { display: none; }
+}
